@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid two-column detail-grid">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>邮件基础信息</h3>
+            <button id="classify-email-button" type="button">执行分类</button>
+        </div>
+        <dl id="email-meta" class="meta-list"></dl>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>当前分类结果</h3>
+            <button id="refresh-detail-button" type="button" class="ghost-button">刷新</button>
+        </div>
+        <div id="classification-summary" class="empty-state">正在加载分类结果...</div>
+    </article>
+</section>
+
+<section class="grid two-column detail-grid">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>正文与附件</h3>
+        </div>
+        <div id="email-body" class="body-card"></div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>人工修正</h3>
+        </div>
+        <form id="correction-form" class="stack-form">
+            <label>
+                <span>修正后的分类</span>
+                <select id="correction-category" required></select>
+            </label>
+            <label>
+                <span>修正理由</span>
+                <textarea id="correction-reason" rows="4" placeholder="例如：该邮件虽然命中推广规则，但实际属于学校通知。"></textarea>
+            </label>
+            <button type="submit" id="correction-submit-button">提交人工修正</button>
+        </form>
+        <p id="correction-tip" class="muted-text">若当前邮件尚无分类结果，请先执行分类。</p>
+    </article>
+</section>
+
+<section class="grid two-column detail-grid">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>命中规则与得分快照</h3>
+        </div>
+        <div id="trace-rule-section" class="trace-section"></div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>冲突检测与 LLM 结果</h3>
+        </div>
+        <div id="trace-decision-section" class="trace-section"></div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>分类日志</h3>
+    </div>
+    <div id="logs-timeline" class="timeline"></div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>完整链路 JSON</h3>
+    </div>
+    <details>
+        <summary>展开查看 JSON 原始结构</summary>
+        <pre id="trace-json" class="json-block"></pre>
+    </details>
+</section>
+{% endblock %}

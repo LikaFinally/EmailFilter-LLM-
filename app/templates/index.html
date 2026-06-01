@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid stats-grid">
+    <article class="panel stat-card">
+        <span class="stat-label">邮件总数</span>
+        <strong id="overview-email-count">-</strong>
+        <small>固定种子数据与新增导入邮件合计</small>
+    </article>
+    <article class="panel stat-card">
+        <span class="stat-label">分类结果数</span>
+        <strong id="overview-classification-count">-</strong>
+        <small>已落库的分类记录总数</small>
+    </article>
+    <article class="panel stat-card">
+        <span class="stat-label">规则总数</span>
+        <strong id="overview-rule-count">-</strong>
+        <small>当前启用与停用规则合计</small>
+    </article>
+    <article class="panel stat-card">
+        <span class="stat-label">待处理邮件</span>
+        <strong id="overview-pending-count">-</strong>
+        <small>状态为 NEW / IMPORTED / REVIEW_REQUIRED</small>
+    </article>
+</section>
+
+<section class="grid two-column">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>来源分布</h3>
+            <button type="button" class="ghost-button" data-action="refresh-overview">刷新</button>
+        </div>
+        <div id="overview-source-summary" class="summary-list"></div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>常用入口</h3>
+        </div>
+        <div class="quick-actions">
+            <a href="/ui/emails" class="action-card">
+                <strong>查看邮件列表</strong>
+                <span>查看固定种子数据、真实导入邮件与分类入口。</span>
+            </a>
+            <a href="/ui/classifications" class="action-card">
+                <strong>查看分类结果</strong>
+                <span>观察 RULE / LLM / HYBRID / MANUAL 的来源分布。</span>
+            </a>
+            <a href="/ui/rules" class="action-card">
+                <strong>查看规则管理</strong>
+                <span>浏览规则列表，并执行编辑或启停操作。</span>
+            </a>
+            <a href="/ui/rules/new" class="action-card">
+                <strong>新建规则</strong>
+                <span>通过表单或草稿助手生成新规则，再审核保存。</span>
+            </a>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>当前流程说明</h3>
+    </div>
+    <ol class="steps">
+        <li>规则引擎对发件人、主题、正文和附件名进行匹配并累计分类得分。</li>
+        <li>冲突检测判断规则结果是否稳定，以及是否需要调用 LLM。</li>
+        <li>真实 LLM 不可用时自动回退到 Mock，保证主链路不中断。</li>
+        <li>最终分类写入 classifications，过程日志写入 classification_logs。</li>
+    </ol>
+</section>
+{% endblock %}

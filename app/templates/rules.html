@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h3>规则列表</h3>
+        <div class="toolbar compact-toolbar">
+            <a href="/ui/rules/new" class="table-link">进入新建规则</a>
+            <button id="refresh-rules-button" type="button" class="ghost-button">刷新</button>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="rule-table">
+            <thead>
+                <tr>
+                    <th class="center-cell">ID</th>
+                    <th>规则名称</th>
+                    <th>分类</th>
+                    <th class="center-cell">字段</th>
+                    <th class="center-cell">匹配方式</th>
+                    <th>条件值</th>
+                    <th class="center-cell">权重</th>
+                    <th class="center-cell">优先级</th>
+                    <th class="center-cell">启用</th>
+                    <th class="center-cell">编辑</th>
+                    <th class="center-cell">启停</th>
+                </tr>
+            </thead>
+            <tbody id="rules-table-body"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

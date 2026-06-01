@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h3>分类类别概览</h3>
+        <button id="refresh-classifications-button" type="button" class="ghost-button">刷新</button>
+    </div>
+    <div id="classification-category-groups" class="category-groups"></div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>分类结果总览</h3>
+    </div>
+    <div class="table-wrap">
+        <table class="classification-table">
+            <thead>
+                <tr>
+                    <th class="center-cell">分类 ID</th>
+                    <th class="center-cell">邮件 ID</th>
+                    <th class="center-cell">分类结果</th>
+                    <th class="center-cell">来源</th>
+                    <th class="center-cell">置信度</th>
+                    <th class="center-cell">说明</th>
+                    <th class="center-cell">更新时间</th>
+                    <th class="center-cell">操作</th>
+                </tr>
+            </thead>
+            <tbody id="classifications-table-body"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

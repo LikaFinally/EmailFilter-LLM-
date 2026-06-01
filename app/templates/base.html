@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} - {{ app_name }}</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <script defer src="/static/app.js"></script>
+</head>
+<body data-page="{{ page_id }}"{% if email_id is defined %} data-email-id="{{ email_id }}"{% endif %}>
+    <div class="page-shell">
+        <aside class="sidebar">
+            <div class="brand-card">
+                <h1>{{ app_name }}</h1>
+            </div>
+            <nav class="nav-panel">
+                <a href="/ui" class="nav-link {% if page_id == 'overview' %}active{% endif %}">系统概览</a>
+                <a href="/ui/emails" class="nav-link {% if page_id in ['emails', 'email-detail'] %}active{% endif %}">邮件列表</a>
+                <a href="/ui/classifications" class="nav-link {% if page_id == 'classifications' %}active{% endif %}">分类结果</a>
+                <a href="/ui/rules" class="nav-link {% if page_id == 'rules' %}active{% endif %}">规则管理</a>
+                <a href="/ui/rules/new" class="nav-link {% if page_id == 'rule-create' %}active{% endif %}">新建规则</a>
+                <a href="/docs" class="nav-link" target="_blank" rel="noreferrer">接口文档</a>
+            </nav>
+        </aside>
+        <main class="content">
+            <header class="page-header">
+                <div>
+                    <h2>{{ page_title }}</h2>
+                    <p>{{ page_description }}</p>
+                </div>
+                <div class="header-actions">
+                    <a href="/api/emails" target="_blank" rel="noreferrer" class="header-link">邮件 API</a>
+                    <a href="/api/classifications" target="_blank" rel="noreferrer" class="header-link">分类 API</a>
+                </div>
+            </header>
+
+            <div id="global-status" class="status-banner hidden"></div>
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

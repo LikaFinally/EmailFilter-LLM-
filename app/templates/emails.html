@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid two-column">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>导入与分类操作</h3>
+        </div>
+        <div class="toolbar">
+            <label class="field-inline">
+                <span>IMAP 导入数量</span>
+                <input id="imap-limit" type="number" min="1" max="20" value="3">
+            </label>
+            <label class="field-inline">
+                <span>批量分类数量</span>
+                <input id="batch-limit" type="number" min="1" max="50" value="5">
+            </label>
+            <button id="imap-import-button" type="button">只读导入 IMAP 邮件</button>
+            <button id="batch-classify-button" type="button" class="secondary-button">批量分类待处理邮件</button>
+            <button id="refresh-emails-button" type="button" class="ghost-button">刷新列表</button>
+        </div>
+        <p class="muted-text">IMAP 导入只读取最近 N 封邮件，不做删除、移动或已读状态修改。若真实 LLM 已启用，分类无规则命中的邮件可能需要等待外部模型返回。</p>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>本页说明</h3>
+        </div>
+        <ul class="tips-list">
+            <li>“执行分类”会直接调用现有分类接口。</li>
+            <li>“查看详情”会进入单封邮件的完整链路页面。</li>
+        </ul>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>筛选条件</h3>
+        <button id="reset-email-filters-button" type="button" class="ghost-button">清空筛选</button>
+    </div>
+    <div class="filter-grid">
+        <label>
+            <span>处理状态</span>
+            <select id="email-filter-status">
+                <option value="">全部状态</option>
+            </select>
+        </label>
+        <label>
+            <span>分类类别</span>
+            <select id="email-filter-category">
+                <option value="">全部分类</option>
+            </select>
+        </label>
+        <label>
+            <span>分类来源</span>
+            <select id="email-filter-source">
+                <option value="">全部来源</option>
+            </select>
+        </label>
+        <label>
+            <span>关键词</span>
+            <input id="email-filter-keyword" type="search" placeholder="搜索主题、发件人、正文或分类结果">
+        </label>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>邮件列表</h3>
+        <span id="emails-summary" class="panel-meta">正在加载...</span>
+    </div>
+    <div class="table-wrap">
+        <table class="email-table">
+            <thead>
+                <tr>
+                    <th class="center-cell">ID</th>
+                    <th>主题</th>
+                    <th>发件人</th>
+                    <th>真实标签</th>
+                    <th>分类结果</th>
+                    <th class="center-cell">来源</th>
+                    <th class="center-cell">状态</th>
+                    <th class="center-cell">接收时间</th>
+                    <th class="center-cell">详情</th>
+                    <th class="center-cell">分类</th>
+                </tr>
+            </thead>
+            <tbody id="emails-table-body"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

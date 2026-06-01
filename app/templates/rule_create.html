@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid two-column detail-grid">
+    <article class="panel">
+        <div class="panel-head">
+            <div>
+                <h3>规则编辑表单</h3>
+                <p id="rule-create-state" class="panel-meta">当前为新建模式，可直接填写表单或先生成规则草稿。</p>
+            </div>
+            <a href="/ui/rules" class="table-link">返回规则管理</a>
+        </div>
+        <form id="rule-form" class="stack-form">
+            <input id="rule-id" type="hidden">
+            <label>
+                <span>规则名称</span>
+                <input id="rule-name" type="text" required maxlength="120">
+            </label>
+            <label>
+                <span>目标分类</span>
+                <select id="rule-category" required></select>
+            </label>
+            <label>
+                <span>匹配字段</span>
+                <select id="rule-condition-type" required>
+                    <option value="sender">发件人</option>
+                    <option value="subject">主题</option>
+                    <option value="body">正文</option>
+                    <option value="attachment">附件名</option>
+                </select>
+            </label>
+            <label>
+                <span>匹配方式</span>
+                <select id="rule-match-method" required>
+                    <option value="contains">包含</option>
+                    <option value="exact">精确匹配</option>
+                    <option value="regex">正则表达式</option>
+                    <option value="domain">域名匹配</option>
+                </select>
+            </label>
+            <label>
+                <span>条件值</span>
+                <input id="rule-condition-value" type="text" required maxlength="255">
+            </label>
+            <div class="inline-form-row">
+                <label>
+                    <span>权重</span>
+                    <input id="rule-weight" type="number" min="1" max="20" value="5" required>
+                </label>
+                <label>
+                    <span>优先级</span>
+                    <input id="rule-priority" type="number" min="0" max="9999" value="100" required>
+                </label>
+            </div>
+            <label>
+                <span>备注</span>
+                <textarea id="rule-notes" rows="4" placeholder="填写规则说明。"></textarea>
+            </label>
+            <label class="checkbox-row">
+                <input id="rule-active" type="checkbox" checked>
+                <span>启用规则</span>
+            </label>
+            <div class="toolbar compact-toolbar">
+                <button type="submit">保存规则</button>
+                <button id="rule-form-reset" type="button" class="ghost-button">清空表单</button>
+            </div>
+            <p class="muted-text">未点击“保存规则”之前，当前表单和草稿对话只会保存在浏览器本地缓存中。</p>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>规则草稿对话</h3>
+            <button id="rule-draft-clear-button" type="button" class="ghost-button">清空对话</button>
+        </div>
+        <div id="rule-draft-chat" class="chat-panel"></div>
+        <form id="rule-draft-form" class="stack-form top-gap">
+            <label>
+                <span>请输入你希望新建的规则描述</span>
+                <textarea
+                    id="rule-draft-input"
+                    rows="5"
+                    placeholder="例如：请帮我创建一个学校通知规则，匹配发件人域名 campus.edu.cn，主题包含选课通知，优先级高一些。"
+                ></textarea>
+            </label>
+            <div class="toolbar compact-toolbar">
+                <button id="rule-draft-submit-button" type="submit">生成规则草稿</button>
+            </div>
+        </form>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>草稿审核与回填</h3>
+    </div>
+    <div id="rule-draft-summary" class="empty-state">草稿生成后会显示在这里，你可以选择任意一条回填到规则表单。</div>
+    <div id="rule-draft-list" class="trace-section"></div>
+</section>
+{% endblock %}
